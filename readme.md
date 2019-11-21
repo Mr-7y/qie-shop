@@ -89,8 +89,17 @@
     "watch": "NODE_ENV=development node_modules/webpack/bin/webpack.js --watch --progress --hide-modules --config=node_modules/laravel-mix/setup/webpack.config.js",
     "watch-poll": "npm run watch -- --watch-poll",
     "hot": "NODE_ENV=development node_modules/webpack-dev-server/bin/webpack-dev-server.js --inline --hot --config=node_modules/laravel-mix/setup/webpack.config.js",
-    "prod": "npm run production",
+    "prod": "npm run production"
     "production": "NODE_ENV=production node_modules/webpack/bin/webpack.js --progress --hide-modules --config=node_modules/laravel-mix/setup/webpack.config.js"
     },
     
     运行 npm run watch-poll
+    
+##项目开发记录   
+1.认证脚手架命令，即可生成认证，修改，找回密码等功能。
+
+`php artisan make:auth`
+
+2.发送邮件验证用户是否机会成功，给user表增加一个字段
+`php artisan make:migration users_add_email_verified --table=users`
+
