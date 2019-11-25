@@ -1,4 +1,5 @@
-### 企鹅公装网---电销系统
+ **晨风公装网---电销系统**
+ 
     在Honestead下开发 配置环境
     ~/Homestead/Homestead.yaml 配置环境
     ip: "192.168.10.10"
@@ -51,23 +52,29 @@
         
         
         
-## 导入配置 并启动登录
-        `此项是为了把homestead.yaml 文件排配置同步
+**导入配置 并启动登录**
+        
+        此项是为了把homestead.yaml 文件排配置同步
         vagrant reload --provision
         cd ~/Homestead && vagrant provision && vagrant up
-        vagrant ssh`
+        vagrant ssh
         
-# 此后操作都在虚拟机进行
-## 切换镜像
+**此后操作都在虚拟机进行**
+
+**切换镜像**
+    
     阿里云镜像 composer config -g repo.packagist composer https://mirrors.aliyun.com/composer/
     composer create-project laravel/laravel laravel-shop --prefer-dist "5.5.*"
-## 运行 Laravel Mix
+
+**运行 Laravel Mix**
+
     Yarn 配置安装加速：
     yarn config set registry https://registry.npm.taobao.org
     使用 Yarn 安装依赖：
     SASS_BINARY_SITE=http://npm.taobao.org/mirrors/node-sass yarn
 
-## 监听css、js
+**监听css、js**
+
     npm run watch-poll
     watch-poll 会在你的终端里持续运行，监控 resources 文件夹下的资源文件是否有发生改变。在 watch-poll 命令运行的情况下，一旦资源文件发生变化，Webpack 会自动重新编译。
     
@@ -96,11 +103,27 @@
     
     运行 npm run watch-poll
     
-## 项目开发记录   
+
+**项目开发记录**
+   
 1.认证脚手架命令，即可生成认证，修改，找回密码等功能。
 
 `php artisan make:auth`
 
 2.发送邮件验证用户是否机会成功，给user表增加一个字段
+
 `php artisan make:migration users_add_email_verified --table=users`
+
+3.生成中间件，增加路由，去http/middleware/kernel.php  路由注册
+
+4.为没注册用户直接点击激活邮件
+
+`php artisan make:notification EmailVerificationNotification`
+
+5.邮件激活逻辑处理
+
+`php artisan make:controller EmailVerificationController`
+
+
+
 
