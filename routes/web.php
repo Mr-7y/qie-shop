@@ -18,11 +18,15 @@ Auth::routes();
 //中间件，然后注册中间件
 Route::group(['middleware' => 'auth'], function() {
     Route::get('/email_verify_notice', 'PagesController@emailVerifyNotice')->name('email_verify_notice');
+    Route::get('/email_verification/verify','EmailVerificationController@verify')->name('email_verification.verify');
+    //重新发送邮件
+    Route::get('/email_verification/send', 'EmailVerificationController@send')->name('email_verification.send');
     //测试中间件路由
     Route::group(['middleware' => 'email_verified'],function (){
-        Route::get('/test',function (){
-            return "中间件成功";
-        });
+//        Route::get('/test',function (){
+//            return "中间件成功";
+//        });
     });
     //测试中间结束
+
 });

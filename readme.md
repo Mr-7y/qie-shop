@@ -124,6 +124,7 @@
 
 `php artisan make:controller EmailVerificationController`
 
+6.注册时触发激活邮件
 
-
+`php artisan make:listener RegisteredListener`
 
