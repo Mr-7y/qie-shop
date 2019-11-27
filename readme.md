@@ -128,3 +128,7 @@
 
 `php artisan make:listener RegisteredListener`
 
+7.处理异常 告知其错误原因
+
+`php artisan make:exception InvalidRequestException`
+
