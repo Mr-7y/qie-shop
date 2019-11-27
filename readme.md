@@ -1,4 +1,4 @@
- **晨风公装网---电销系统**
+ **晨风公装网---店铺**
  
     在Honestead下开发 配置环境
     ~/Homestead/Homestead.yaml 配置环境
@@ -132,3 +132,6 @@
 
 `php artisan make:exception InvalidRequestException`
 
+**用户收货的地址创建  -fm参数代表同时生成 factory 工厂文件和 migration 数据库迁移文件**
+    
+`php artisan make:model Models/UserAddress -fm`
