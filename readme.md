@@ -135,3 +135,5 @@
 **用户收货的地址创建  -fm参数代表同时生成 factory 工厂文件和 migration 数据库迁移文件**
     
 `php artisan make:model Models/UserAddress -fm`
+
+**http://域名:8025,激活邮件**
