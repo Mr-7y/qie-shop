@@ -136,4 +136,8 @@
     
 `php artisan make:model Models/UserAddress -fm`
 
-**http://域名:8025,激活邮件**
+8.**http://域名:8025,激活邮件**
+
+9.**省市区的联动组件用vue来实现库**
+
+`yarn add china-area-data`

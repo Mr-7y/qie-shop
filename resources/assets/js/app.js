@@ -17,6 +17,12 @@ window.Vue = require('vue');
 
 Vue.component('example-component', require('./components/ExampleComponent.vue'));
 
+// 此处需在引入 Vue 之后引入省市联动
+require('./components/SelectDistrict');
+//select-district 组件抛出的 change 事件，把事件的数据复制到本组件中。
+require('./components/UserAddressesCreateAndEdit');
+
+
 const app = new Vue({
     el: '#app'
 });
