@@ -138,6 +138,15 @@
 
 8.**http://域名:8025,激活邮件**
 
-9.**省市区的联动组件用vue来实现库**
+9.**省市区的联动组件用vue来实现库，执行错误时再加 --no-bin-links**
 
-`yarn add china-area-data`
+`--no-bin-links是不要创建符号链接的意思。
+ 是为了解决 linux 下的 npm 在 ntfs 分区上运行 npm install 遇到的创建软连接失败问题引入的。
+ （Windows 系统的分区，它的文件系统格式不是 Linux 下的 ext3/ext4，而是 Windows 下的 vboxsf/ntfs，而 链接文件 只在 Linux 系统出现，现在要在 vboxsf/ntfs 格式的文件系统创建链接文件，当然会报错！）
+ ————————————————
+ 版权声明：本文为CSDN博主「平安一生~」的原创文章，遵循 CC 4.0 BY-SA 版权协议，转载请附上原文出处链接及本声明。
+ 原文链接：https://blog.csdn.net/W07028057/article/details/90739184`
+
+`yarn add china-area-data no-bin-links`
+
+`yarn add china-area-data`   
