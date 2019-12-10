@@ -141,3 +141,11 @@
 9.**省市区的联动组件用vue来实现库**
 
 `yarn add china-area-data`
+
+10.**确认删除按钮确认**
+
+ `yarn add sweetalert`
+ 
+11.**增加权限控制 允许登录用户删除自己的地址**
+
+`php artisan make:policy UserAddressPolicy`

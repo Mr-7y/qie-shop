@@ -20,5 +20,7 @@
 </div>
 {{--  'js脚本  --}}
 <script src="{{ mix("js/app.js") }}"></script>
+{{--二次确认脚本--}}
+@yield('scriptsAfterJs')
 </body>
 </html>
