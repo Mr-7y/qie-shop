@@ -149,7 +149,7 @@ return [
     'upload' => [
 
         // Disk in `config/filesystem.php`.
-        'disk' => 'admin',
+        'disk' => 'public',
 
         // Image and file upload path under the disk above.
         'directory' => [
@@ -252,7 +252,7 @@ return [
    * @see https://adminlte.io/docs/2.4/layout
    */
 
-    'skin' => 'skin-blue-light',
+    'skin' => 'skin-green-light',
 
     /*
     |--------------------------------------------------------------------------
