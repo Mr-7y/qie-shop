@@ -138,8 +138,10 @@
 
 8.**http://域名:8025,激活邮件**
 
-9.**省市区的联动组件用vue来实现库**
+9.**省市区的联动组件用vue来实现库，执行错误时再加 --no-bin-links**
 
+`yarn add china-area-data no-bin-links`
+`--no-bin-links是不要创建符号链接的意思。`
 `yarn add china-area-data`
 
 10.**确认删除按钮确认**
