@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "11bb899910acdfdc1603f775671b062c",
+    "content-hash": "ab557eb9195852033a0c1e509e3bcf73",
     "packages": [
         {
             "name": "caouecs/laravel-lang",
