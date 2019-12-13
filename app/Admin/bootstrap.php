@@ -18,4 +18,6 @@
  *
  */
 
-Encore\Admin\Form::forget(['map', 'editor']);
+// 禁止修改editor，map
+//Encore\Admin\Form::forget(['map', 'editor']);
+Encore\Admin\Form::forget(['map']);
