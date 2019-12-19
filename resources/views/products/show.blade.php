@@ -41,7 +41,7 @@
                                     <button class="btn btn-danger btn-disfavor">取消收藏</button>
                                 @else
                                     <button class="btn btn-success btn-favor">❤ 收藏</button>
-                                @endif
+                                @endif  
                                     <button class="btn btn-primary btn-add-to-cart">加入购物车</button>
                             </div>
                         </div>

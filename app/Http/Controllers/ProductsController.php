@@ -5,7 +5,6 @@ namespace App\Http\Controllers;
 use App\Exceptions\InvalidRequestException;
 use Illuminate\Http\Request;
 use App\Models\Product;
-
 class ProductsController extends Controller
 {
     //
@@ -88,4 +87,13 @@ class ProductsController extends Controller
 
         return[];
     }
+    
+    // 展示用户收藏列表
+
+    public function favorites(Request $request)
+    {
+        $products = $request->user()->favoriteProducts()->paginate(16);
+        return view('products.favorites',['products'=> $products]);
+    }
+
 }
