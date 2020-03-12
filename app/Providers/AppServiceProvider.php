@@ -30,7 +30,7 @@ class AppServiceProvider extends ServiceProvider
             $config = config('pay.alipay');
 
 //            $config['notify_url'] = route('payment.alipay.notify');//回调的域名
-            $config['notify_url'] = 'http://requestbin.net/r/ts038ets';//回调的域名
+            $config['notify_url'] = 'http://requestbin.net/r/ts038ets';//回调的域名  测试域名
             $config['return_url'] = route('payment.alipay.return');
             //判断当前环境是否为线上环境
             if (app()->environment() !== 'production'){
@@ -44,6 +44,8 @@ class AppServiceProvider extends ServiceProvider
         });
         $this->app->singleton('wechat_pay', function () {
             $config = config('pay.wechat');
+
+            $config['notify_url'] = 'http://requestbin.fullcontact.com/[替换成你自己的url]';
             if (app()->environment() !== 'production') {
                 $config['log']['level'] = Logger::DEBUG;
             } else {
