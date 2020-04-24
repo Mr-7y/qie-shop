@@ -106,13 +106,16 @@
 
 **项目开发记录**
    
-1.认证脚手架命令，即可生成认证，修改，找回密码等功能。
+1.认证脚手架命令，即可生成认证，修改，找回密码等功能，之后需要修改的是模板文件的按钮。
 
 `php artisan make:auth`
+
 
 2.发送邮件验证用户是否机会成功，给user表增加一个字段
 
 `php artisan make:migration users_add_email_verified --table=users`
+
+`php artisan migrate:rollback`  回滚操作
 
 3.生成中间件，增加路由，去http/middleware/kernel.php  路由注册
 
@@ -159,3 +162,9 @@
 13.**支付模块包的安装**
 
 `composer require yansongda/pay:^2.7`
+
+13.**内置的通知模块**
+
+` Laravel 内置的通知模块（Notification）来实现验证邮件的发送。代码：php artisan make:notification EmailVerificationNotification`
+
+

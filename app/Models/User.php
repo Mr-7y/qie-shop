@@ -18,6 +18,9 @@ class User extends Authenticatable
         'name', 'email', 'password','email_verified',
     ];
 
+    /**
+     *  email_verified 为bool类型 告诉其转换
+     */
     protected $casts = [
         'email_verified' => 'boolean',
     ];

@@ -3,7 +3,7 @@
 namespace App\Listeners;
 
 use Illuminate\Queue\InteractsWithQueue;
-use Illuminate\Contracts\Queue\ShouldQueue;
+use Illuminate\Contracts\Queue\ShouldQueue; //不知道什么原因这个异步发送  可以不 implements
 use Illuminate\Auth\Events\Registered;
 use App\Notifications\EmailVerificationNotification;
 

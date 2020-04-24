@@ -4,7 +4,7 @@ namespace App\Notifications;
 
 use Illuminate\Bus\Queueable;
 use Illuminate\Notifications\Notification;
-use Illuminate\Contracts\Queue\ShouldQueue;
+use Illuminate\Contracts\Queue\ShouldQueue;  //不知道什么原因这个异步发送  可以不 implements
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Support\Str;
 use Cache;
