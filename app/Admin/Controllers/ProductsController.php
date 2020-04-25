@@ -86,7 +86,7 @@ class ProductsController extends Controller
                 $form->text('stock', '剩余库存')->rules('required|integer|min:0');
             });
 
-            // 定义事件回调，当模型即将保存时会触发这个回调
+            // 定义事件回调，当模型即将保存时会触发这个回调,该回调为了找出sku中最小的
             $form->saving(function (Form $form) {
                 $form->model()->price = collect($form->input('skus'))->where(Form::REMOVE_FLAG_NAME, 0)->min('price') ?: 0;
             });

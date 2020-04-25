@@ -12,6 +12,7 @@ class UserAddressPolicy
 
     /**
      * Create a new policy instance.
+     * 授权策略
      *
      * @return void
      */

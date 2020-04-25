@@ -35,6 +35,7 @@ return [
     |
     */
     'logo-mini' => '<b>晨风</b>',
+//    'logo-mini' => '<img src="http://sf6-ttcdn-tos.pstatp.com/img/mosaic-legacy/ffc100004c78e4ecbc03~120x256.image" alt="Admin logo">',
 
     /*
     |--------------------------------------------------------------------------
@@ -252,7 +253,7 @@ return [
    * @see https://adminlte.io/docs/2.4/layout
    */
 
-    'skin' => 'skin-green-light',
+    'skin' => 'skin-red-light',
 
     /*
     |--------------------------------------------------------------------------
@@ -276,7 +277,7 @@ return [
     | This value is used to set the background image of login page.
     |
     */
-    'login_background_image' => '',
+    'login_background_image' => 'http://shop.test/storage/images/bg.jpg',
 
     /*
     |--------------------------------------------------------------------------

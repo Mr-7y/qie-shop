@@ -5,6 +5,12 @@ namespace App\Exceptions;
 use Exception;
 use Illuminate\Http\Request;
 
+
+/**
+ * Class InternalException
+ * @package App\Exceptions
+ * 处理异常 数据库连接失败等等，其他一系列错误
+ */
 class InternalException extends Exception
 {
     protected $msgForUser;

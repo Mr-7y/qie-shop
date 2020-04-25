@@ -2,7 +2,7 @@
 
 namespace App\Http\Requests;
 
-use Illuminate\Foundation\Http\FormRequest;
+//use Illuminate\Foundation\Http\FormRequest;
 
 class UserAddressRequest extends Request
 {
@@ -16,7 +16,7 @@ class UserAddressRequest extends Request
             'address'       => 'required',
             'zip'           => 'required',
             'contact_name'  => 'required',
-            'contact_phone' => 'required',
+            'contact_phone' => 'required|max:11|min:11',
         ];
     }
 
@@ -30,6 +30,14 @@ class UserAddressRequest extends Request
             'zip'           => '邮编',
             'contact_name'  => '姓名',
             'contact_phone' => '电话',
+        ];
+    }
+
+    public function messages()
+    {
+        return [
+            'contact_phone.max' => '您输入的号码格式不正确',
+            'contact_phone.min' => '您输入的号码格式不正确',
         ];
     }
 }
