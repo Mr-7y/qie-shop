@@ -167,4 +167,8 @@
 
 ` Laravel 内置的通知模块（Notification）来实现验证邮件的发送。代码：php artisan make:notification EmailVerificationNotification`
 
+14.**设置个人头像项**
+
+`composer require intervention/image  执行   php artisan vendor:publish --provider="Intervention\Image\ImageServiceProviderLaravel5" `
+
 
