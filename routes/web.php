@@ -37,8 +37,11 @@ Route::group(['middleware' => 'auth'], function() {
         Route::put('user_addresses/{user_address}','UserAddressesController@update')->name('user_addresses.update');
         Route::delete('user_addresses/{user_address}','UserAddressesController@destroy')->name('user_addresses.destroy');
 
+        //收藏 正则约束
+        Route::get('products/{product}', 'ProductsController@show')->name('products.show')->where(['product' => '[0-9]+']);
         Route::get('products/favorites', 'ProductsController@favorites')->name('products.favorites');
         Route::post('products/{product}/favorite', 'ProductsController@favor')->name('products.favor');
+
         Route::delete('products/{product}/favorite', 'ProductsController@disfavor')->name('products.disfavor');
         Route::post('cart', 'CartController@add')->name('cart.add');
         Route::get('cart', 'CartController@index')->name('cart.index');
@@ -60,7 +63,6 @@ Route::group(['middleware' => 'auth'], function() {
 });
 Route::redirect('/', '/products')->name('root');
 Route::get('products', 'ProductsController@index')->name('products.index');
-Route::get('products/{product}', 'ProductsController@show')->name('products.show');
 
 Route::post('payment/alipay/notify', 'PaymentController@alipayNotify')->name('payment.alipay.notify');
 Route::post('payment/wechat/notify', 'PaymentController@wechatNotify')->name('payment.wechat.notify');

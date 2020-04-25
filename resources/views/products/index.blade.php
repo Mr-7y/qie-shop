@@ -30,7 +30,7 @@
                                 <div class="product-content">
                                     <div class="top">
                                         <a href="{{ route('products.show',['product'=>$product->id]) }}">
-                                            <div class="img" ><img style="height: 155px" src="{{ $product->image_url }}" alt=""></div>
+                                            <div class="img" ><img style="height: 156px" src="{{ $product->image_url }}" alt=""></div>
 
                                         </a>
                                         <div class="price"><b>￥</b>{{ $product->price }}</div>
@@ -54,6 +54,8 @@
             </div>
         </div>
     </div>
+@endsection
+
 @section('scriptsAfterJs')
     <script>
         var filters = {!! json_encode($filters) !!};
@@ -67,5 +69,4 @@
     </script>
 @endsection
 
-@endsection
 
