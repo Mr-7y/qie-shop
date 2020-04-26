@@ -7,7 +7,7 @@ use Illuminate\Contracts\Queue\ShouldQueue; //不知道什么原因这个异步�
 use Illuminate\Auth\Events\Registered;
 use App\Notifications\EmailVerificationNotification;
 
-class RegisteredListener
+class RegisteredListener implements ShouldQueue
 {
     /**
      * Create the event listener.

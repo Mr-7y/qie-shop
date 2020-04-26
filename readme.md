@@ -171,4 +171,6 @@
 
 `composer require intervention/image  执行   php artisan vendor:publish --provider="Intervention\Image\ImageServiceProviderLaravel5" `
 
+15.**启动队列任务**
 
+`php artisan queue:work`
