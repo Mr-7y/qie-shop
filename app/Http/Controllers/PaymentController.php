@@ -7,6 +7,7 @@ use App\Exceptions\InvalidRequestException;
 use App\Models\Order;
 use Illuminate\Http\Request;
 use Carbon\Carbon;
+use App\Events\OrderPaid;
 
 class PaymentController extends Controller
 {
@@ -81,7 +82,9 @@ class PaymentController extends Controller
             'payment_method' => 'alipay', // 支付方式
             'payment_no'     => $data->trade_no, // 支付宝订单号
         ]);
-
+        
+        //支付时触发该事件
+        $this->afterPaid($order);
         return app('alipay')->success();
     }
 
@@ -107,7 +110,13 @@ class PaymentController extends Controller
             'payment_method' => 'wechat',
             'payment_no'     => $data->transaction_id,
         ]);
-
+        //支付时触发该事件
+        $this->afterPaid($order);
         return app('wechat_pay')->success();
+    }
+    //注册事件 调用该事件
+    public function afterPaid(Order $order)
+    {
+        event(new OrderPaid($order));
     }
 }
