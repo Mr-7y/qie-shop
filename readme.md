@@ -171,6 +171,8 @@
 
 `composer require intervention/image  执行   php artisan vendor:publish --provider="Intervention\Image\ImageServiceProviderLaravel5" `
 
-15.**启动队列任务**
+15.**启动队列任务，邮件发送，激活邮件发送，关闭未支付订单自动监听关闭**
 
 `php artisan queue:work`
+
+curl -X POST -d "fizz=buzz" http://requestbin.net/r/1cawegb1

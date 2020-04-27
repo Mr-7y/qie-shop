@@ -25,12 +25,15 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register()
     {
+
+
+
         //支付容器注入直接app('')调用
         $this->app->singleton('alipay',function (){
             $config = config('pay.alipay');
 
 //            $config['notify_url'] = route('payment.alipay.notify');//回调的域名
-            $config['notify_url'] = 'http://requestbin.net/r/ts038ets';//回调的域名  测试域名
+            $config['notify_url'] = 'http://requestbin.net/r/1p4z0xh1';//回调的域名  测试域名
             $config['return_url'] = route('payment.alipay.return');
             //判断当前环境是否为线上环境
             if (app()->environment() !== 'production'){

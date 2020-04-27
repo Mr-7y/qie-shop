@@ -48,6 +48,7 @@ class PaymentController extends Controller
         return response($qrCode->writeString(), 200, ['Content-Type' => $qrCode->getContentType()]);
     }
 
+    //前端回调
     public function alipayReturn()
     {
         try {
@@ -58,7 +59,7 @@ class PaymentController extends Controller
 
         return view('pages.success', ['msg' => '付款成功']);
     }
-
+    //服务器回调
     public function alipayNotify()
     {
         // 校验输入参数
