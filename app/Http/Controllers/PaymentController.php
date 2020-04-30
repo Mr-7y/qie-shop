@@ -65,6 +65,11 @@ class PaymentController extends Controller
     {
         // 校验输入参数
         $data  = app('alipay')->verify();
+        // 如果订单状态不是成功或者结束，则不走后续的逻辑
+        // 所有校验状态：https://docs.open.alipay.com/59/103672
+        if(!in_array($data->trade_status, ['TRADE_SUCCESS', 'TRADE_FINISHED'])) {
+            return app('alipay')->success();
+        }
         // $data->out_trade_no 拿到订单流水号，并在数据库中查询
         $order = Order::where('no', $data->out_trade_no)->first();
         // 正常来说不太可能出现支付了一笔不存在的订单，这个判断只是加强系统健壮性。
@@ -82,9 +87,8 @@ class PaymentController extends Controller
             'payment_method' => 'alipay', // 支付方式
             'payment_no'     => $data->trade_no, // 支付宝订单号
         ]);
-        
-        //支付时触发该事件
         $this->afterPaid($order);
+
         return app('alipay')->success();
     }
 
@@ -110,13 +114,13 @@ class PaymentController extends Controller
             'payment_method' => 'wechat',
             'payment_no'     => $data->transaction_id,
         ]);
-        //支付时触发该事件
         $this->afterPaid($order);
+
         return app('wechat_pay')->success();
     }
-    //注册事件 调用该事件
-    public function afterPaid(Order $order)
+    protected function afterPaid(Order $order)
     {
         event(new OrderPaid($order));
     }
+
 }

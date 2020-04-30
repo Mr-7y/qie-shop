@@ -15,23 +15,14 @@ class OrderPaid
 {
     use Dispatchable, InteractsWithSockets, SerializesModels;
 
-    protected  $order;
-    /**
-     * Create a new event instance.
-     *
-     * @return void
-     */
+    protected $order;
+
     public function __construct(Order $order)
     {
         $this->order = $order;
     }
 
-    /**
-     * Get the channels the event should broadcast on.
-     *
-     * @return \Illuminate\Broadcasting\Channel|array
-     */
-    public function broadcastOn()
+    public function getOrder()
     {
         return $this->order;
     }
