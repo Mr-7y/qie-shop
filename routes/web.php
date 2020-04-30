@@ -13,7 +13,7 @@
 Route::get('/','PagesController@root')->name('root');
 
 Auth::routes();
-
+use Illuminate\Support\Facades\Route;
 
 //中间件，然后注册中间件
 Route::group(['middleware' => 'auth'], function() {
@@ -60,6 +60,9 @@ Route::group(['middleware' => 'auth'], function() {
 
         Route::get('orders/{order}/review', 'OrdersController@review')->name('orders.review.show');
         Route::post('orders/{order}/review', 'OrdersController@sendReview')->name('orders.review.store');
+
+        Route::post('orders/{order}/apply_refund', 'OrdersController@applyRefund')->name('orders.apply_refund');
+
 
 
     });
