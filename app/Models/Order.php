@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Ramsey\Uuid\Uuid;
 
 class Order extends Model
 {
@@ -104,6 +105,7 @@ class Order extends Model
         return false;
     }
 
+    //生成退款订单号
     public static function getAvailableRefundNo()
     {
         do {

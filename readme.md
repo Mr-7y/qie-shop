@@ -183,7 +183,7 @@
 
 `/resources/wechat_pay`
 
- curl -XPOST http://shop.test/payment/alipay/notify -d
+ curl -XPOST http://shop.test/payment/alipay/notify -d ''
  
 18.**队列异常 命令行进入  redis-cli**
 
