@@ -87,6 +87,11 @@ class Order extends Model
     {
         return $this->hasMany(OrderItem::class);
     }
+    //关联优惠券模型CouponCode
+    public function couponCode()
+    {
+        return $this->belongsTo(CouponCode::class);
+    }
 
     public static function findAvailableNo()
     {
