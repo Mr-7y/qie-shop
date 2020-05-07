@@ -77,7 +77,7 @@ class OrdersController extends Controller
         $grid->disableCreateButton();
         $grid->actions(function ($actions) {
             // 禁用删除和编辑按钮
-//            $actions->disableDelete();
+            $actions->disableDelete();
 //            $actions->disableEdit();
         });
         $grid->tools(function ($tools) {
@@ -143,7 +143,6 @@ class OrdersController extends Controller
             $form->text('zip','邮编');
             $form->mobile('contact_phone','电话');
         });
-
         $form->currency('total_amount','金额')->symbol('￥');
         $form->display('user.name','买家');
         $form->display('no','订单流水号');
