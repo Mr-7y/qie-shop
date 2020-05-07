@@ -14,7 +14,8 @@
                 <td>买家：</td>
                 <td>{{ $order->user->name }}</td>
                 <td>支付时间：</td>
-                <td>{{ $order->paid_at->format('Y-m-d H:i:s') }}</td>
+                <td></td>
+                <td> @if( isset($order->paid_at) ) {{ $order->paid_at->format('Y-m-d H:i:s') }} @endif</td>
             </tr>
             <tr>
                 <td>支付方式：</td>
@@ -24,7 +25,7 @@
             </tr>
             <tr>
                 <td>收货地址</td>
-                <td colspan="3">{{ $order->address['address'] }} {{ $order->address['zip'] }} {{ $order->address['contact_name'] }} {{ $order->address['contact_phone'] }}</td>
+                <td colspan="3">{{ join(' ', $order->address) }}</td>
             </tr>
             <tr>
                 <td rowspan="{{ $order->items->count() + 1 }}">商品列表</td>

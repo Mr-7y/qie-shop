@@ -93,12 +93,6 @@ class ProductsController extends Controller
         });
     }
 
-
-    public function store()
-    {
-        return $this->form()->store();
-    }
-
     /**
      * Make a grid builder.
      *

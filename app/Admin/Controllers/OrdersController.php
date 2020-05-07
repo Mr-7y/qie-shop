@@ -59,7 +59,7 @@ class OrdersController extends Controller
     {
         $grid = new Grid(new Order);
 
-        $grid->model()->whereNotNull('paid_at')->orderBy('paid_at','desc');
+//        $grid->model()->whereNotNull('paid_at')->orderBy('paid_at','desc');
         $grid->no('订单流水号');
         $grid->column('user.name','买家');
         $grid->total_amount('总金额');
@@ -77,8 +77,8 @@ class OrdersController extends Controller
         $grid->disableCreateButton();
         $grid->actions(function ($actions) {
             // 禁用删除和编辑按钮
-            $actions->disableDelete();
-            $actions->disableEdit();
+//            $actions->disableDelete();
+//            $actions->disableEdit();
         });
         $grid->tools(function ($tools) {
             // 禁用批量删除按钮
@@ -122,20 +122,34 @@ class OrdersController extends Controller
         return $show;
     }
 
+    public function edit($id,Content $content)
+    {
+        return $content
+            ->header('编辑订单')
+            ->body($this->form()->edit($id));
+    }
+
     /**
      * Make a form builder.
      *
      * @return Form
      */
+
     protected function form()
     {
-        // 创建一个表单
-        return Admin::form(Order::class, function (Form $form) {
-
-            // 创建一个输入框，第一个参数 title 是模型的字段名，第二个参数是该字段描述
-            $form->text('address', '地址')->rules('required');
-
+        $form = new Form(new Order);
+        $form->embeds('address', '收货地址', function ($form) {
+            $form->text('address','详细地址');
+            $form->text('zip','邮编');
+            $form->mobile('contact_phone','电话');
         });
+
+        $form->currency('total_amount','金额')->symbol('￥');
+        $form->display('user.name','买家');
+        $form->display('no','订单流水号');
+        $form->display('paid_at','支付时间');
+        $form->display('payment_method','支付方式');
+        return $form;
     }
 
     /**
