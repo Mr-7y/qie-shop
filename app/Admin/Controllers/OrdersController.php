@@ -14,6 +14,7 @@ use Illuminate\Http\Request;
 use App\Exceptions\InvalidRequestException;
 use App\Http\Requests\Admin\HandleRefundRequest;
 use App\Exceptions\InternalException;
+use Illuminate\Support\Facades\DB;
 
 class OrdersController extends Controller
 {
@@ -138,16 +139,25 @@ class OrdersController extends Controller
     protected function form()
     {
         $form = new Form(new Order);
+        //json数据处理
         $form->embeds('address', '收货地址', function ($form) {
             $form->text('address','详细地址');
             $form->text('zip','邮编');
             $form->mobile('contact_phone','电话');
         });
         $form->currency('total_amount','金额')->symbol('￥');
-        $form->display('user.name','买家');
+        $form->text('remark','订单备注');
         $form->display('no','订单流水号');
+        $form->display('user.name','买家');
         $form->display('paid_at','支付时间');
         $form->display('payment_method','支付方式');
+
+        $form->tools(function (Form\Tools $tools) {
+            //禁用按钮
+            $tools->disableDelete();
+//            $tools->disableView();
+//            $tools->disableList();
+        });
         return $form;
     }
 
