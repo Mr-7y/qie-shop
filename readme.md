@@ -188,3 +188,19 @@
 18.**队列异常 命令行进入  redis-cli**
 
 使用命令`flushall` 清空队列任务 
+
+19.**导出后台数据库**
+`
+mysqldump -t laravel-shop admin_menu admin_permissions admin_role_menu admin_role_permissions admin_role_users admin_roles admin_user_permissions admin_users > database/admin.sql
+php artisan migrate:fresh //清空数据库
+mysql laravel-shop < database/admin.sql    //导入数据库
+`
+20.**安全方面**
+`
+XXS攻击
+在 Laravel 中要输出文本有两种方式：{{ $str }} 和 {!! $str !!}，前者等同于 echo htmlspecialchars($str) 而后者则是 echo $str，htmlspecialchars() 函数默认会把 <>&" 这个 4 个字符分别转义成 <、&lgt;、& 和 "，因此我们只要保证我们一直在用 {{ }} 来输出就没有问题。
+`
+`
+在 Laravel 里所有的 SQL 查询都是 Prepared Statement 模式，因此只要我们的代码中没有出现类似下方的代码，就不会存在 SQL 注入的风险：
+$product = DB::select("select * from products where id = '".$_GET['id']."'");
+`

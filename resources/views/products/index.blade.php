@@ -58,6 +58,7 @@
 
 @section('scriptsAfterJs')
     <script>
+        //json格式输出到js变量 不存在 xxs攻击
         var filters = {!! json_encode($filters) !!};
         $(document).ready(function () {
             $('.search-form input[name=search]').val(filters.search);
