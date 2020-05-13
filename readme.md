@@ -210,15 +210,20 @@
 
 21.**php artisan tinker 云片网测试发送短信** 
      
-
-     $sms = app('easysms');
-     $sms->send(15711184303, [
-        'template' => 601968, 'data' => [ 123456,],
-         ]);
-                 
-     或者这种
-     
-        $sms->send(13757126254, [
+    文档  https://github.com/overtrue/easy-sms
+                     
+                $sms  =  app('easysms');                                                            
+                $sms->send(15711184303, [
+                     'content'  => '',
+                     'template' => '601968',
+                     'data' => [
+                         'code' => 6379
+                     ],
+                 ]);
+             
+ 
+                $sms->send(15711184303, [
                      'content' => "【白话PHP编程】验证码为：123456，您正在登录，若非本人操作，请勿泄露。", 
                  ]);
+             
      
