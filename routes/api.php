@@ -21,10 +21,13 @@ use Illuminate\Http\Request;
 //使用了DingoApi
 $api = app('Dingo\Api\Routing\Router');
 
-$api->version('v1', function($api) {
-    $api->get('version', function() {
-        return response('this is version v1');
-    });
+$api->version('v1', [
+    'namespace' => 'App\Http\Controllers\Api'
+],function($api) {
+   //短信验证码
+    $api->post('verificationCodes', 'VerificationCodesController@store')
+        ->name('api.verificationCodes.store');
+
 });
 
 $api->version('v2', function($api) {
