@@ -225,5 +225,40 @@
                 $sms->send(15711184303, [
                      'content' => "【白话PHP编程】验证码为：123456，您正在登录，若非本人操作，请勿泄露。", 
                  ]);
-             
-     
+                 
+                 
+22.**微信登录流程**
+
+    第一步，利用公众号的appid和回调地址获取code
+    https://open.weixin.qq.com/connect/oauth2/authorize?appid=appid&redirect_uri=http://shop.test&response_type=code&scope=snsapi_userinfo&state=STATE#wechat_redirect
+    
+    
+    
+    第二，用code和公众号的appid和secret换取token
+    
+    https://api.weixin.qq.com/sns/oauth2/access_token?appid=appid&secret=secret&code=0216RbwD0AaQih2QCEsD0DSjwD06Rbw6&grant_type=authorization_code
+    
+    
+    
+    
+    第三，拉取用户信息用token信息
+    
+    https://api.weixin.qq.com/sns/userinfo?access_token=33_mEYbNsBkIolcMs0Cjemfyoxe6vBUb6NCsMVLhJpr99qW0OYZHYJJWroBaegKS69ik7Syz7e_1le46SEmS6ZIlg&openid=OPENID&lang=zh_CN
+       
+23.**微信登陆测试tinker**
+
+    $accessToken = '33_8-gwAELlp7YRhlavJu0FXSSkWXJJL89OHxaT6b6CEqbYD408ZsoFDOrHBkV3V5FI8HpKzIQUXTml7_Gk_9zFNA'; 
+    $openID = 'openID'; 
+    $driver = Socialite::driver('weixin'); 
+    $driver->setOpenId($openID); 
+    $oauthUser = $driver->userFromToken($accessToken);
+    
+    
+24.**微信中利用tinker登录参照22**
+
+    $code = '011do9zj2QvPfB0sGUzj2kDYyj2do9zX'; 
+    $driver = Socialite::driver('weixin'); 
+    $response = $driver->getAccessTokenResponse($code); 
+    $driver->setOpenId($response['openid']); 
+    $oauthUser = $driver->userFromToken($response['access_token']);
+    
