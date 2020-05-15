@@ -262,3 +262,10 @@
     $driver->setOpenId($response['openid']); 
     $oauthUser = $driver->userFromToken($response['access_token']);
     
+25.**使用jwt-auth laravel5.5 适配版本 jwt-auth:1.0.0-rc.2或者jwt-auth:1.0.0-rc.1**
+    
+    composer require tymon/jwt-auth:1.0.0-rc.2
+    php artisan jwt:secret        设置一下 JWT 的 secret，这个 secret 很重要，
+                                  用于最后的签名，更换这个secret 会导致之前生成的所有 token 无
+                                  效
+
