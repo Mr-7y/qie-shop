@@ -12,6 +12,8 @@ use Illuminate\Support\Facades\Auth;
 class AuthorizationsController extends Controller
 {
 
+
+    //第三方登录
     public function socialStore($type, SocialAuthorizationRequest $request)
     {
         if (!in_array($type, ['weixin'])) {
@@ -63,6 +65,7 @@ class AuthorizationsController extends Controller
         return $this->respondWithToken($token)->setStatusCode(201);
     }
 
+    //用户登录
     public function store(AuthorizationRequest $request)
     {
         $username = $request -> username;
@@ -89,7 +92,7 @@ class AuthorizationsController extends Controller
         ]);
     }
 
-//刷新token
+    //刷新token
     public function update()
     {
         $token = Auth::guard('api')->refresh();
