@@ -36,6 +36,10 @@ $api->version('v1', [
             $api->post('users', 'UsersController@store')->name('api.users.store');
             //用户填写图片验证码后执行发送验证码
             $api->post('captchas', 'CaptchasController@store')->name('api.captchas.store');
+
+
+            //第三方登录
+            $api->post('socials/{social_type}/authorizations', 'AuthorizationsController@socialStore')->name('api.socials.authorizations.store');
         });
 });
 
