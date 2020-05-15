@@ -37,11 +37,27 @@ $api->version('v1', [
             //用户填写图片验证码后执行发送验证码
             $api->post('captchas', 'CaptchasController@store')->name('api.captchas.store');
 
-
             //第三方登录
             $api->post('socials/{social_type}/authorizations', 'AuthorizationsController@socialStore')->name('api.socials.authorizations.store');
             //登录
-            $api->post('authorizations', 'AuthorizationsController@store')->name('api.authorizations.store');        });
+            $api->post('authorizations', 'AuthorizationsController@store')->name('api.authorizations.store');
+
+            // 刷新token    过期操作
+            $api->put('authorizations/current', 'AuthorizationsController@update')->name('api.authorizations.update');
+            // 删除token  退出操作
+            $api->delete('authorizations/current', 'AuthorizationsController@destroy')->name('api.authorizations.destroy');
+
+
+
+
+
+
+
+
+
+
+
+        });
 });
 
 
