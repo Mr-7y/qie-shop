@@ -37,17 +37,12 @@
                         </a>
                         <ul class="dropdown-menu" role="menu">
                             <li>
-                                <a  href="{{ route('users.edit', Auth::id()) }}">编辑资料</a>
+                                <a  href="{{ route('users.show', Auth::id()) }}">个人资料</a>
                             </li>
-
-                            <li>
-                                <a  href="{{ route('users.show', Auth::id()) }}">编辑资料</a>
-                            </li>
-
                             <li>
                                 <a href="{{ route('products.favorites') }}">我的收藏</a>
                             </li>
-                            <li>
+                            <li>个人咱
                                 <a href="{{ route('orders.index') }}">我的订单</a>
                             </li>
 
