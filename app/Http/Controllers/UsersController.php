@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use App\Http\Requests\UserRequest;
 use Illuminate\Http\Request;
 use App\Models\User;
+use App\Handlers\ImageUploadHandler;
+
 
 class UsersController extends Controller
 {
@@ -27,11 +29,20 @@ class UsersController extends Controller
         return view('users.edit',compact('user'));
     }
 
-    public function update(User $user,UserRequest $request)
+    public function update(User $user,UserRequest $request,ImageUploadHandler $uploader)
     {
-        $this->authorize('update',$user);
+        $this->authorize('update', $user);
         $data = $request->all();
+
+        if ($request->avatar) {
+            $result = $uploader->save($request->avatar, 'avatars', $user->id, 362);
+            if ($result) {
+                $data['avatar'] = $result['path'];
+            }
+        }
+
         $user->update($data);
-        return redirect()->route('root')->with('success','更新资料成功');
+
+        return redirect()->route('users.show', $user->id)->with('success', '个人资料更新成功！');
     }
 }
