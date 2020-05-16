@@ -16,7 +16,7 @@ class User extends Authenticatable implements  JWTSubject
      * @var array
      */
     protected $fillable = [
-        'name', 'phone','email', 'password','email_verified','weixin_openid', 'weixin_unionid',
+        'name', 'phone','email', 'password','introduction', 'avatar','email_verified','weixin_openid', 'weixin_unionid',
     ];
 
     /**

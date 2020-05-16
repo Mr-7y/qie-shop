@@ -28,6 +28,8 @@ class UserRequest extends FormRequest
             //
             'name' => 'required|unique:users,name,' . Auth::id(),
             'email' => 'required|email',
+            'introduction' => 'max:80',
+            'avatar' => 'mimes:jpeg,bmp,png,gif|dimensions:min_width=200,min_height=200',
         ];
     }
 
@@ -36,6 +38,7 @@ class UserRequest extends FormRequest
         return [
             'name.unique' => '用户名已被占用，请重新填写',
             'name.required' => '用户名不能为空。',
+
         ];
 
     }
