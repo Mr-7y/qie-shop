@@ -53,6 +53,7 @@ class AuthorizationsController extends Controller
                 if (!$user) {
                     $user = User::create([
                         'name' => $oauthUser->getNickname(),
+                        'avatar' => $oauthUser->getAvatar(),
                         'weixin_openid' => $oauthUser->getId(),
                         'weixin_unionid' => $unionid,
                     ]);
