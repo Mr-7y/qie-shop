@@ -60,8 +60,9 @@ $api->version('v1', [
             //需要token验证的接口
             $api->group(['middleware' => 'api.auth'], function($api){
                 $api->get('user', 'UsersController@me')->name('api.user.show');
-
             });
+            //图片资源
+            $api->post('images','ImagesController@store')->name('api.images.store');
         });
 
 });
