@@ -55,8 +55,7 @@ $api->version('v1', [
             'expires' => config('api.rate_limits.sign.expires'),
         ],function ($api){
             // 游客可以访问的接口
-
-
+            $api->get('products', 'productsController@index')->name('api.products.index');
             //需要token验证的接口
             $api->group(['middleware' => 'api.auth'], function($api){
                 //当前登录用户的信息
