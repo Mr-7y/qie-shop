@@ -2,8 +2,6 @@
 
 namespace App\Http\Controllers\Api;
 
-use App\Http\Requests\Api\CartRequest;
-use App\Models\ProductSku;
 use App\Services\CartService;
 use Illuminate\Http\Request;
 
