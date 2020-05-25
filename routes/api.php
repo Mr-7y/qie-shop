@@ -58,8 +58,8 @@ $api->version('v1', [
             // 游客可以访问的接口
             $api->get('products', 'productsController@index')->name('api.products.index');
 
-            $api->get('products/{product}', 'ProductsController@show')->name('api.products.show')->where(['product' => '[0-9]+']);
 
+            $api->get('products/{product}', 'ProductsController@show')->name('api.products.show')->where(['product' => '[0-9]+']);
 
 
             //需要token验证的接口
@@ -77,6 +77,8 @@ $api->version('v1', [
                 $api->delete('products/{product}/favorite', 'ProductsController@disfavor')->name('api.products.disfavor');
                 //收藏列表
                 $api->get('products/favorites', 'ProductsController@favorites')->name('api.products.favorites');
+
+
 
             });
 
