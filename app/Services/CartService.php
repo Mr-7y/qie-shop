@@ -5,7 +5,7 @@ namespace App\Services;
 use Illuminate\Support\Facades\Auth;
 use App\Models\CartItem;
 
-class cartService
+class CartService
 {
     public function get()
     {

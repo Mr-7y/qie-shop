@@ -77,16 +77,14 @@ $api->version('v1', [
                 $api->delete('products/{product}/favorite', 'ProductsController@disfavor')->name('api.products.disfavor');
                 //收藏列表
                 $api->get('products/favorites', 'ProductsController@favorites')->name('api.products.favorites');
-
-
+                //购物车展示页面
+                $api->get('cart','CartController@index')->name('api.cart.index');
 
             });
 
         });
 
 });
-
-
 
 
 $api->version('v2', function($api) {
