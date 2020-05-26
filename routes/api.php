@@ -80,6 +80,12 @@ $api->version('v1', [
                 //购物车展示页面
                 $api->get('cart','CartController@index')->name('api.cart.index');
 
+                //获取用户的订单列表页信息
+                $api->get('orders', 'OrdersController@index')->name('api.orders.index');
+                //订单详情页面
+                $api->get('orders/{order}', 'OrdersController@show')->name('api.orders.show');
+
+
             });
 
         });
