@@ -1,0 +1,13 @@
+{
+  "description": "qie-shop",
+  "setting": {
+    "urlCheck": true,
+    "es6": false,
+    "postcss": false,
+    "minified": false
+  },
+  "compileType": "miniprogram",
+  "appid": "wxe525032fbb957cdb",
+  "projectname": "qie-weapp",
+  "miniprogramRoot": "./dist"
+}
