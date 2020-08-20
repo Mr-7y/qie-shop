@@ -7,8 +7,8 @@
 		"preloadBackgroundData": false,
 		"minified": false,
 		"newFeature": true,
-		"coverView": true,
 		"autoAudits": false,
+		"coverView": true,
 		"showShadowRootInWxmlPanel": true,
 		"scopeDataCheck": false,
 		"checkInvalidKey": true,
@@ -23,7 +23,7 @@
 		"userConfirmedUseCompilerModuleSwitch": false
 	},
 	"compileType": "miniprogram",
-	"appid": "wxe525032fbb957cdb",
+	"appid": "wxffe5344707b85f43",
 	"projectname": "qie-weapp",
 	"miniprogramRoot": "dist/",
 	"simulatorType": "wechat",
