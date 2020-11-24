@@ -56,7 +56,7 @@ $api->version('v1', [
 
         ],function ($api){
             // 游客可以访问的接口
-            $api->get('products', 'productsController@index')->name('api.products.index');
+            $api->get('products', 'ProductsController@index')->name('api.products.index');
 
 
             $api->get('products/{product}', 'ProductsController@show')->name('api.products.show')->where(['product' => '[0-9]+']);
